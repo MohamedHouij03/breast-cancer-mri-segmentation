@@ -1,0 +1,19 @@
+{
+  "method": "provisional_medsam_track_prompt_review",
+  "provisional": true,
+  "expert_validated": false,
+  "frozen_at": "2026-12-29T13:12:15.502224+00:00",
+  "freeze_scope": "Provisional review snapshot. No independent accuracy claim.",
+  "held_out_validated": false,
+  "phase_fraction": 0.75,
+  "prompt_vote": "strict majority",
+  "source_manifest_sha256": "f2b397b5fea388f402bc6efd52380d899e94ccf808d7c5295f86c05c483048e2",
+  "input_config_sha256": "83bf3b6caeddaf32ab936b94c4e361d819a4d8faf506bd125817803393bf3c88",
+  "medsam_sha256": "34b34b78c1d18cb8c6bf84cf9c00e135d6d6c965699f3c0e31ef1bc9dcb5be74",
+  "code": {
+    "review_prompts.py": "82b01b9a324804340d666538a0e0dfda91006dd0b430cfab5303c44372a2a1c8",
+    "review_corrections.py": "0b7dceb407d0ced1fee2c36cd4ec6330a4040a1240fcc16cd1c1fc555dfbb05b",
+    "export_review.py": "3080e088ecf77eec98804e6d65aca3a076481254c8f7d7eb79c4ab37f444fde1"
+  },
+  "image_root": "images"
+}

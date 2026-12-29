@@ -1,0 +1,6 @@
+# Private dataset repository: annotated_dataset/ + README.md only.
+# The code lives in its own public repository (project_work/). Never add it here.
+project_work/
+*.zip
+Thumbs.db
+desktop.ini

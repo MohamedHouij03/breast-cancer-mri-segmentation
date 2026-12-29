@@ -1,0 +1,60 @@
+{
+ "dataset": "annotated_dataset",
+ "checked_against_raw": false,
+ "checked_against_previous_export": true,
+ "images": 2041,
+ "masks": 2041,
+ "positive_masks": 1127,
+ "patients": 9,
+ "slice_positions": 256,
+ "slicer_volume_pairs": 72,
+ "per_patient": {
+  "ACR5_1": {
+   "images": 104,
+   "positive": 64,
+   "split": "val"
+  },
+  "ACR5_19": {
+   "images": 240,
+   "positive": 160,
+   "split": "train"
+  },
+  "ACR5_23": {
+   "images": 376,
+   "positive": 200,
+   "split": "train"
+  },
+  "ACR5_24": {
+   "images": 264,
+   "positive": 120,
+   "split": "train"
+  },
+  "ACR5_25": {
+   "images": 160,
+   "positive": 80,
+   "split": "train"
+  },
+  "ACR5_3": {
+   "images": 183,
+   "positive": 159,
+   "split": "test"
+  },
+  "ACR5_4": {
+   "images": 282,
+   "positive": 184,
+   "split": "train"
+  },
+  "ACR5_5": {
+   "images": 120,
+   "positive": 120,
+   "split": "test"
+  },
+  "ACR5_9": {
+   "images": 312,
+   "positive": 40,
+   "split": "train"
+  }
+ },
+ "failures": {},
+ "passed": true
+}

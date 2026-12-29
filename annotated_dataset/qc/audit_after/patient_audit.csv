@@ -1,0 +1,10 @@
+patient,slices,positive_slices,runs,isolated,jump,area_jump,gap,suspicious_empty,phase_inconsistent
+ACR5_1,13,8,1,0,0,0,0,2,0
+ACR5_19,30,20,1,0,0,0,0,1,0
+ACR5_23,47,25,2,0,0,1,0,4,0
+ACR5_24,33,15,6,2,0,0,3,8,0
+ACR5_25,20,10,1,0,0,0,0,2,0
+ACR5_3,23,20,1,0,0,0,0,2,0
+ACR5_4,36,23,1,0,0,0,0,2,0
+ACR5_5,15,15,1,0,0,0,0,0,0
+ACR5_9,39,5,1,0,1,0,0,2,0

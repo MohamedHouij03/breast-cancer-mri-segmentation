@@ -1,0 +1,24 @@
+{
+  "image_changes": {
+    "unchanged": 1634,
+    "added": 160,
+    "review_only": 24,
+    "revised": 207,
+    "relocated": 16
+  },
+  "current_mask_hashes_match": true,
+  "positive_overlays_match": true,
+  "alternative_volumes": 32,
+  "slice_changes": {
+    "unchanged": 205,
+    "added": 20,
+    "review_only": 3,
+    "revised": 26,
+    "relocated": 2
+  },
+  "review_priority": {
+    "low": 116,
+    "medium": 32,
+    "high": 108
+  }
+}
