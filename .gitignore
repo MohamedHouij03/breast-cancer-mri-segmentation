@@ -1,6 +1,36 @@
-# Private dataset repository: annotated_dataset/ + README.md only.
-# The code lives in its own public repository (project_work/). Never add it here.
-project_work/
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Node and build output
+node_modules/
+interface/frontend/dist/
+
+# Large or external files (GitHub rejects files over 100 MB)
 *.zip
+annotation/pipeline/checkpoints/
+annotation/pipeline/external/
+annotation/pipeline/data/
+*.nii
+*.nii.gz
+
+# Temporary files and logs
+*.tmp
+*.log
+*.bak
+
+# Environment variables and credentials
+.env
+.env.*
+.synapseConfig
+
+# Editors and operating system
+.vscode/
+.idea/
+.claude/
 Thumbs.db
 desktop.ini
+.DS_Store

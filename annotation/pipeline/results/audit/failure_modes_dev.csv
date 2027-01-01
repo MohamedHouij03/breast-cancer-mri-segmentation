@@ -1,0 +1,4 @@
+,lesion slices,hit,lost: no candidate on the lesion,lost: slice left empty,lost: other structure chosen,lost: output/filter,wrong-structure runs (>= 3 slices),wrong-place slices with agreement >= 0.7,false-positive slices,FP with agreement >= 0.7,FP within 8 mm of the breast boundary,FP in the chest-wall half
+last|baseline|hybrid|t0.7,29,0.6896551724137931,0.1724137931034483,0.0,0.10344827586206896,0.034482758620689655,0,1.0,68,1.0,0.07352941176470588,0.9117647058823529
+first|k5|chain-score_enh|o0.4|s0.5|hybrid|t0.7,29,0.0,0.9310344827586207,0.06896551724137931,0.0,0.0,0,,17,1.0,0.0,1.0
+last-f0.5|k5|chain-score_enh|o0.4|s0.5|medsam_consensus|t0.0,29,0.034482758620689655,0.0,0.0,0.9655172413793104,0.0,2,0.35714285714285715,110,0.7090909090909091,0.16363636363636364,0.6909090909090909

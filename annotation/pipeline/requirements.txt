@@ -1,0 +1,9 @@
+# Annotation and evaluation environment, Python 3.14
+# PyTorch with CUDA 12.8: pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu128
+-r requirements-check.txt
+scikit-image==0.26.0
+scipy==1.18.1
+nibabel==5.5.0
+torch==2.11.0
+torchvision==0.26.0
+# MedSAM (segment_anything) is used from external/MedSAM at commit d71e8a1a99ad751840a22a7fa3ecfb4166fb1488. See checkpoints/README.md.

@@ -1,0 +1,18 @@
+{
+ "provisional": true,
+ "status": "PROVISIONAL - not independently validated. Generated 2026-12-29 at the user's request before the MAMA-MIA whole-volume and held-out validation finished.",
+ "method_label": "provisional_v1_merge_track_last_k3_chain-score_enh_o0.4_s0.5_hybrid_t0.5",
+ "tracking": {"reference": "last", "top_k": 3, "rule": "chain", "node": "score_enh", "offset": 0.4, "secondary": 0.5,
+              "link": 0.3, "max_gap": 1, "persistence": 0.75},
+ "variant": {"reference": "last", "output": "hybrid", "min_agreement": 0.5},
+ "evidence": {
+  "source": "MAMA-MIA dev, 38 of 54 cases, sampled-slice protocol (results/audit/medsam_dev_cases.csv); dev only, no held-out result",
+  "v1 last|baseline|hybrid|t0.7": {"dice": 0.148, "recall": 0.324, "detected": 0.816, "fp_slice_rate": 0.458, "lesion_slices_wrong_place": 0.222},
+  "track last|k3|chain-score_enh|o0.4|s0.5|hybrid|t0.5": {"dice": 0.272, "recall": 0.438, "detected": 0.763, "fp_slice_rate": 0.229, "lesion_slices_wrong_place": 0.102},
+  "why": "best recall among the variants whose detection is within 0.05 of v1; same candidate pool as v1 (last phase, top 3), so v1 masks on the track are reproduced exactly"
+ },
+ "merge": {
+  "rule": "per slice, v1 mask O and tracked mask N: O and N empty -> empty; O empty, N on a track -> add N; O without high audit flag -> keep O (and add N if N is disjoint: second region, review); O with a high audit flag -> replace by N if N exists, else remove (unsupported); the same mask for every phase, as in v1",
+  "high_flags": ["isolated", "jump", "area_jump", "fragmented", "skin_edge", "low_contrast"]
+ }
+}

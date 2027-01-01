@@ -1,0 +1,9 @@
+variant,collection,dice,detected,lesion_slice_dice,central_slice_dice,fp_slice_rate,box_hits_lesion,dice_median,cases
+first|medsam_phase|t0.0,DUKE,0.0826,0.6667,0.1359,0.3297,0.5833,0.301,0.0207,18
+first|medsam_phase|t0.0,ISPY1,0.1849,0.7963,0.1843,0.2198,0.7389,0.4652,0.0906,18
+first|medsam_phase|t0.0,ISPY2,0.1116,0.9444,0.2274,0.3245,0.7278,0.4864,0.0465,18
+first|medsam_phase|t0.0,NACT,0.2048,1.0,0.2154,0.4097,0.5833,0.6458,0.098,18
+last|hybrid|t0.7,DUKE,0.1348,0.8889,0.2253,0.322,0.4111,0.4556,0.0717,18
+last|hybrid|t0.7,ISPY1,0.2494,0.6667,0.2137,0.2236,0.4111,0.5732,0.1366,18
+last|hybrid|t0.7,ISPY2,0.2424,0.8889,0.2961,0.3893,0.5,0.603,0.2062,18
+last|hybrid|t0.7,NACT,0.2547,1.0,0.2548,0.3712,0.4222,0.6893,0.1253,18

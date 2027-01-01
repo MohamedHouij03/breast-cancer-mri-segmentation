@@ -1,0 +1,4 @@
+,patients,images,lesion images,reliable empty masks,ambiguous empty masks,median lesion area (px),small lesions (<= 500 px),lesion pixels in lesion images
+train (used),6.0,1314.0,784.0,530.0,0.0,1282.0,0.35714285714285715,0.027953950654700566
+validation,1.0,104.0,64.0,8.0,32.0,830.0,0.0,0.011870192784395937
+test,2.0,303.0,279.0,0.0,24.0,791.0,0.2007168458781362,0.01497834926834697

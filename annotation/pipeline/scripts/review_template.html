@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>ACR5 | Contour review</title>
+<style>
+body{background:#101820;color:#eef5fb;font:16px/1.55 system-ui,sans-serif;margin:auto;max-width:1480px;padding:2vw}
+h1{font-size:1.55rem;margin:.2em 0}small,footer{color:#afc2d3}nav,section{display:flex;gap:.7rem;flex-wrap:wrap}
+nav{align-items:end;margin:1rem 0}select,button{display:block;font:inherit;color:inherit;background:#223240;border:1px solid #587387;border-radius:6px;padding:.3em .7em;cursor:pointer}
+button:hover,select:hover{background:#34556a}label{font-size:.9rem;color:#d1e4ed}figure{flex:1 1 215px;margin:0}
+img{width:100%;display:block;background:#000;object-fit:contain;max-height:57vh}
+figcaption{padding:.4em 0;color:#cfdeeb}figure:nth-child(2) figcaption{color:#62e99e}figure:nth-child(3) figcaption{color:#ffb950}
+a{color:#a7dafa}#note{background:#1c2a37;padding:.7em 1em;border-left:4px solid #9bcbd9}
+</style>
+<header><small>ACR5 &nbsp; / &nbsp; CONFIDENTIAL &nbsp; / &nbsp; PROVISIONAL</small>
+<h1>Contour review</h1>Automatic masks for review only. Empty masks are uncertain.</header>
+<nav>
+<label>Patient<select id="patient"></select></label>
+<label>Show<select id="filter"><option value="all">All positions</option><option value="changed">Changed</option>
+<option value="high">High priority</option><option value="gap">Remaining gaps</option><option value="alt">Alternatives</option></select></label>
+<label>Slice<select id="slice"></select></label>
+<label>Phase<select id="phase"></select></label>
+<button id="prev">← Previous</button><button id="next">Next →</button>
+</nav>
+<section id="panels"></section>
+<p id="note" aria-live="polite"></p>
+<footer>Green shows the current outline. Amber shows an optional alternative excluded from the primary mask.
+Click an image to open it at native size. Use ← and → to step through slices.
+<p><a id="sheet">Patient overview</a> · <a href="qc/review_queue.csv">Review queue</a> ·
+<a href="changes.csv">Decisions</a> · <a href="README.md">Method and limitations</a></p></footer>
+<script>
+const data=/*DATA*/;
+const $=id=>document.getElementById(id);
+function options(id,values,choice){
+  $(id).replaceChildren(...values.map(v=>new Option(String(v),String(v))));
+  if(values.map(String).includes(String(choice)))$(id).value=String(choice);
+}
+let active=[];
+function list(){
+  const key=$('filter').value, p=$('patient').value;
+  active=data.filter(d=>d.p===p && (key==='all' || (key==='changed' && d.state!=='unchanged') ||
+    (key==='high' && d.priority==='high') || (key==='gap' && d.audit.includes('gap')) ||
+    (key==='alt' && Object.values(d.phases).some(paths=>paths.length===3))));
+  options('slice',active.map(d=>d.z),$('slice').value);
+  show();
+}
+function show(){
+  const d=active[$('slice').selectedIndex];
+  $('panels').replaceChildren();
+  $('sheet').href='qc/overview/'+$('patient').value+'.png';
+  if(!d){options('phase',[]); $('note').textContent='No matches for this patient. Select All positions.';return}
+  options('phase',Object.keys(d.phases),$('phase').value||'W7');
+  const paths=d.phases[$('phase').value];
+  const labels=['MRI','Current mask','Alternative only'];
+  paths.forEach((path,i)=>{
+    const fig=document.createElement('figure'),cap=document.createElement('figcaption');
+    const a=document.createElement('a'),img=new Image();
+    cap.textContent=labels[i];img.alt=labels[i];img.src=path;a.href=path;a.target='_blank';
+    img.onerror=()=>cap.textContent=labels[i]+' unavailable. Check folder paths.';
+    a.append(img);fig.append(cap,a);$('panels').append(fig);
+  });
+  $('note').textContent=[d.state,d.priority+' priority',d.area+' px²',d.empty,d.why,d.audit]
+    .filter(Boolean).join('  ·  ').replaceAll('_',' ').replaceAll(';',', ');
+}
+function step(n){
+  if(!active.length)return;
+  $('slice').selectedIndex=($('slice').selectedIndex+n+active.length)%active.length;show();
+}
+options('patient',[...new Set(data.map(d=>d.p))].sort((a,b)=>a.localeCompare(b,'en',{numeric:true})),'ACR5_3');
+$('patient').onchange=$('filter').onchange=list;
+$('slice').onchange=$('phase').onchange=show;
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+document.onkeydown=e=>{if(e.target.tagName!=='SELECT' && ['ArrowLeft','ArrowRight'].includes(e.key))
+  step(e.key==='ArrowLeft'?-1:1)};
+list();$('slice').value='18';show();
+</script>
+</html>

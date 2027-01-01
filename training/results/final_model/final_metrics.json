@@ -1,0 +1,187 @@
+{
+  "model": "Experiment 1 - U-Net",
+  "threshold": 0.5,
+  "scores": "agreement with automatic pseudo-labels, not expert accuracy",
+  "validation": {
+    "reliable images": {
+      "images": 72,
+      "lesion_images": 64,
+      "dice_all": 0.6467220557333211,
+      "iou_all": 0.5298711428514375,
+      "dice_pos": 0.6963123126999862,
+      "iou_pos": 0.5648550357078672,
+      "precision_pos": 0.7360269498600267,
+      "recall_pos": 0.7597978219704151,
+      "detection_rate": 0.96875,
+      "empty_pred_rate": 0.03125,
+      "fp_rate_empty": 0.75,
+      "dice_micro": 0.7055349248452697,
+      "iou_micro": 0.5450397530122127
+    },
+    "all images": {
+      "images": 104,
+      "lesion_images": 64,
+      "dice_all": 0.6015768078153761,
+      "iou_all": 0.5206800219740721,
+      "dice_pos": 0.6963123126999862,
+      "iou_pos": 0.5648550357078672,
+      "precision_pos": 0.7360269498600267,
+      "recall_pos": 0.7597978219704151,
+      "detection_rate": 0.96875,
+      "empty_pred_rate": 0.03125,
+      "fp_rate_empty": 0.55,
+      "dice_micro": 0.6691207915810657,
+      "iou_micro": 0.5027659815769245
+    }
+  },
+  "threshold_check": [
+    {
+      "threshold": 0.3,
+      "val Dice": 0.4285431694799403,
+      "Dice lesion": 0.48211106566493284,
+      "precision": 0.3519013442526411,
+      "recall": 0.8254307107159914,
+      "empty predictions": 0.0,
+      "false alarms": 1.0
+    },
+    {
+      "threshold": 0.4,
+      "val Dice": 0.6250264736662542,
+      "Dice lesion": 0.687529782874536,
+      "precision": 0.675025662221167,
+      "recall": 0.8006636611910394,
+      "empty predictions": 0.015625,
+      "false alarms": 0.875
+    },
+    {
+      "threshold": 0.5,
+      "val Dice": 0.6467220557333211,
+      "Dice lesion": 0.6963123126999862,
+      "precision": 0.7360269498600267,
+      "recall": 0.7597978219704151,
+      "empty predictions": 0.03125,
+      "false alarms": 0.75
+    },
+    {
+      "threshold": 0.6,
+      "val Dice": 0.6384293148542963,
+      "Dice lesion": 0.6869829792110833,
+      "precision": 0.7834863514173878,
+      "recall": 0.7030557632053134,
+      "empty predictions": 0.046875,
+      "false alarms": 0.75
+    },
+    {
+      "threshold": 0.7,
+      "val Dice": 0.6489713651349318,
+      "Dice lesion": 0.6675927857767983,
+      "precision": 0.8115841654456725,
+      "recall": 0.646634327104705,
+      "empty predictions": 0.0625,
+      "false alarms": 0.5
+    }
+  ],
+  "cross_validation": {
+    "smoothed val Dice": {
+      "mean": 0.43212860360452926,
+      "std": 0.12682661086010338
+    },
+    "val Dice": {
+      "mean": 0.4331234132503477,
+      "std": 0.133207270320241
+    },
+    "Dice lesion": {
+      "mean": 0.29105139456730317,
+      "std": 0.29947068353364403
+    },
+    "IoU lesion": {
+      "mean": 0.23069253049413105,
+      "std": 0.26132379059350963
+    },
+    "recall": {
+      "mean": 0.30681445899812165,
+      "std": 0.2629139979467287
+    },
+    "empty predictions": {
+      "mean": 0.38377192982456143,
+      "std": 0.4043288172695679
+    },
+    "false alarms": {
+      "mean": 0.3531855049712193,
+      "std": 0.49585283744792163
+    }
+  },
+  "repeated_test_evaluation": {
+    "note": "Previously evaluated test patients: not an independent test",
+    "results": [
+      {
+        "model": "Baseline model",
+        "subset": "reliable images",
+        "images": 279,
+        "lesion_images": 279,
+        "dice_all": 0.42167002911204926,
+        "iou_all": 0.333148919425231,
+        "dice_pos": 0.42167002911204926,
+        "iou_pos": 0.333148919425231,
+        "precision_pos": 0.5569031096692348,
+        "recall_pos": 0.3695614246419147,
+        "detection_rate": 0.6559139784946236,
+        "empty_pred_rate": 0.2078853046594982,
+        "fp_rate_empty": NaN,
+        "dice_micro": 0.6246147975794979,
+        "iou_micro": 0.45413808181173954
+      },
+      {
+        "model": "Baseline model",
+        "subset": "all images",
+        "images": 303,
+        "lesion_images": 279,
+        "dice_all": 0.4146730631097747,
+        "iou_all": 0.3331635264674569,
+        "dice_pos": 0.42167002911204926,
+        "iou_pos": 0.333148919425231,
+        "precision_pos": 0.5569031096692348,
+        "recall_pos": 0.3695614246419147,
+        "detection_rate": 0.6559139784946236,
+        "empty_pred_rate": 0.2078853046594982,
+        "fp_rate_empty": 0.6666666666666666,
+        "dice_micro": 0.6187953133956104,
+        "iou_micro": 0.4480113044771679
+      },
+      {
+        "model": "Selected model",
+        "subset": "reliable images",
+        "images": 279,
+        "lesion_images": 279,
+        "dice_all": 0.52737241361411,
+        "iou_all": 0.4573350145711999,
+        "dice_pos": 0.52737241361411,
+        "iou_pos": 0.4573350145711999,
+        "precision_pos": 0.5782104671502761,
+        "recall_pos": 0.5211165970933793,
+        "detection_rate": 0.6989247311827957,
+        "empty_pred_rate": 0.21505376344086022,
+        "fp_rate_empty": NaN,
+        "dice_micro": 0.7298074956075197,
+        "iou_micro": 0.5745644798593572
+      },
+      {
+        "model": "Selected model",
+        "subset": "all images",
+        "images": 303,
+        "lesion_images": 279,
+        "dice_all": 0.5351052917436855,
+        "iou_all": 0.4706154094566494,
+        "dice_pos": 0.52737241361411,
+        "iou_pos": 0.4573350145711999,
+        "precision_pos": 0.5782104671502761,
+        "recall_pos": 0.5211165970933793,
+        "detection_rate": 0.6989247311827957,
+        "empty_pred_rate": 0.21505376344086022,
+        "fp_rate_empty": 0.375,
+        "dice_micro": 0.7288126208791313,
+        "iou_micro": 0.5733321718338374
+      }
+    ]
+  }
+}

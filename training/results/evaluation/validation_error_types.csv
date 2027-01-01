@@ -1,0 +1,8 @@
+,images,share
+good (Dice >= 0.5),58,0.8055555555555556
+under-segmented,4,0.05555555555555555
+over-segmented,0,0.0
+missed: empty prediction,2,0.027777777777777776
+missed: wrong location,0,0.0
+false alarm,6,0.08333333333333333
+correct empty,2,0.027777777777777776

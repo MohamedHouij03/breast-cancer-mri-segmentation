@@ -1,0 +1,3 @@
+variant,dice,precision,recall,detected,lesion_slice_dice,central_slice_dice,fp_slice_rate,box_hits_lesion,dice_median,cases
+last|hybrid|t0.7,0.2203,0.2007,0.3948,0.8611,0.2475,0.3265,0.4361,0.5803,0.13,72
+first|medsam_phase|t0.0,0.146,0.1101,0.4151,0.8519,0.1908,0.3209,0.6583,0.4746,0.0711,72

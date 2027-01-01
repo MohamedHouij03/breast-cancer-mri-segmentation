@@ -1,0 +1,85 @@
+{
+ "frozen_at": "2026-12-29 00:38:02",
+ "method_label": "medsam_box_from_cv_consensus_last_hybrid_t0.7",
+ "variant": {
+  "reference": "last",
+  "output": "hybrid",
+  "min_agreement": 0.7
+ },
+ "selection": {
+  "rule": "highest mean whole-volume Dice on the 54 MAMA-MIA dev cases (configs/mamamia_cases.json), among 2 reference modes x 4 outputs x 4 agreement filters; rule fixed before scoring",
+  "dev_mean_dice": 0.1689,
+  "dev_median_dice": 0.0885,
+  "runner_up": "last|hybrid|t0.5",
+  "runner_up_mean_dice": 0.1675,
+  "original_method_variant": "first|medsam_phase|t0.0",
+  "original_method_dev_mean_dice": 0.1156
+ },
+ "test_report_variants": [
+  "last|hybrid|t0.7",
+  "first|medsam_phase|t0.0"
+ ],
+ "parameters": {
+  "candidates": {
+   "top_k_per_phase": 3,
+   "roi_rows": [
+    0.34,
+    0.95
+   ],
+   "roi_cols": [
+    0.05,
+    0.95
+   ],
+   "threshold_percentiles": [
+    65,
+    75,
+    85,
+    90
+   ],
+   "opening_radii": [
+    2,
+    4
+   ],
+   "source": "auto_breast_candidates.py (verbatim)"
+  },
+  "consensus": {
+   "track_min_bbox_iou": 0.3,
+   "vote_fraction": 0.75,
+   "vote": "ceil(0.75 x available phases)"
+  },
+  "prompt": {
+   "box": "CV consensus bounding box",
+   "padding_px": 5
+  },
+  "medsam": {
+   "model": "vit_b",
+   "checkpoint": "checkpoints/medsam_vit_b.pth",
+   "checkpoint_sha256": "34b34b78c1d18cb8c6bf84cf9c00e135d6d6c965699f3c0e31ef1bc9dcb5be74",
+   "code": "external/MedSAM",
+   "commit": "d71e8a1a99ad751840a22a7fa3ecfb4166fb1488",
+   "precision": "fp32",
+   "multimask_output": false,
+   "threshold": 0.5
+  },
+  "outputs": {
+   "hybrid": "MedSAM consensus (pixel vote over phases) AND CV consensus; the same mask for every phase of the slice",
+   "agreement": "Dice(MedSAM consensus, CV consensus); a slice keeps its mask only if agreement >= 0.7"
+  },
+  "mamamia_rendering": {
+   "pixel_mm": 0.8,
+   "window": "per phase, p99.9 of non-zero voxels x 255/200, 8-bit",
+   "orientation": "RAS, slices along the thickest axis, chest at top"
+  }
+ },
+ "built": "2026-12-29 02:15:14",
+ "source_run": "outputs/acr5_run",
+ "code_sha256": {
+  "medsam_annotation/candidates.py": "c537c42025342f207e966c4804730fb5b84f4d5c13a7f13c2e1622ef9129af9b",
+  "medsam_annotation/consensus.py": "c9387b598dcf49e1d14994f73a4faf67afaae07629aa86ad70f39f73724f4808",
+  "medsam_annotation/medsam.py": "7a5727ea7e79dc9f422619ba4e8e39b1eb15db681f7e27f7eba2e1d4248555e0",
+  "medsam_annotation/pipeline.py": "eb8a0a792d4619c85dc48b6162828808d6e4ae7d80ae3e463c1bd0b04bf0d087",
+  "scripts/annotate_acr5.py": "4ec3eb8d247b89b685e6d08320ab32eda4c88bdb6a40d30f6507bad1ae426605",
+  "scripts/build_dataset.py": "e1a9e38c9c08d3d60eb0663361b8673baf1a220c700b81ce6d221ad361a339bc"
+ },
+ "medsam_checkpoint_sha256": "34b34b78c1d18cb8c6bf84cf9c00e135d6d6c965699f3c0e31ef1bc9dcb5be74"
+}

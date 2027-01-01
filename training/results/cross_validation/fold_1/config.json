@@ -1,0 +1,46 @@
+{
+  "title": "Experiment 1 - U-Net (fold 1)",
+  "arch": "unet",
+  "loss": "dice_bce",
+  "pretrained_encoder": false,
+  "base_channels": 32,
+  "dropout": 0.2,
+  "img_h": 320,
+  "img_w": 224,
+  "normalization": "zscore",
+  "image_resize": "INTER_AREA",
+  "mask_resize": "INTER_NEAREST",
+  "threshold": 0.5,
+  "optimizer": "AdamW",
+  "lr": 0.0001,
+  "weight_decay": 0.0001,
+  "scheduler": "CosineAnnealingLR",
+  "batch_size": 8,
+  "max_epochs": 50,
+  "patience": 10,
+  "smoothing": 3,
+  "positive_fraction": 0.7,
+  "small_lesion_px": 500,
+  "small_lesion_weight": 2.0,
+  "priority_weights": {
+    "low": 1.0,
+    "medium": 0.8,
+    "high": 0.6
+  },
+  "amp": true,
+  "seed": 42,
+  "selection": "mean validation Dice (reliable images) of 3 consecutive epochs",
+  "train_patients": [
+    "ACR5_19",
+    "ACR5_24",
+    "ACR5_25",
+    "ACR5_4"
+  ],
+  "val_patients": [
+    "ACR5_1",
+    "ACR5_23",
+    "ACR5_9"
+  ],
+  "train_images": 746,
+  "val_images": 792
+}

@@ -1,0 +1,21 @@
+{
+ "images": 2041,
+ "positive_images": 951,
+ "slice_positions": 256,
+ "positive_slices": 119,
+ "image_flags_on_positive_images": {
+  "fragmented": 8,
+  "skin_edge": 1,
+  "low_contrast": 1
+ },
+ "slice_flags": {
+  "isolated": 22,
+  "jump": 13,
+  "area_jump": 5,
+  "gap": 11,
+  "suspicious_empty": 122,
+  "phase_inconsistent": 0
+ },
+ "patients_with_more_than_one_run": 8,
+ "positive_mask_area_median": 589.0
+}

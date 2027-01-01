@@ -1,0 +1,33 @@
+{
+  "title": "Experiment 1 - U-Net",
+  "arch": "unet",
+  "loss": "dice_bce",
+  "weights": "best.pt",
+  "selected_epoch": 6,
+  "smoothed_val_dice": 0.6279715203513142,
+  "selection": "highest smoothed validation Dice (mean of 3 epochs), stability as tie-break; test patients not used",
+  "preprocessing": {
+    "input": "grayscale image, 1 channel",
+    "resize": "320 x 224 (height x width), cv2.INTER_AREA",
+    "normalization": "image / 255, then per-image z-score (eps 1e-6)"
+  },
+  "postprocessing": {
+    "activation": "sigmoid",
+    "resize_back": "cv2.INTER_LINEAR to the original size",
+    "threshold": 0.5
+  },
+  "train_patients": [
+    "ACR5_19",
+    "ACR5_23",
+    "ACR5_24",
+    "ACR5_25",
+    "ACR5_4",
+    "ACR5_9"
+  ],
+  "validation_patients": [
+    "ACR5_1"
+  ],
+  "labels": "trained and evaluated on automatic pseudo-labels, not expert annotations",
+  "backend": "BreastSeg loads unet and attention_unet; resnet34_unet also needs torchvision and model_architectures.py",
+  "torch": "2.14.1+cu130"
+}

@@ -1,0 +1,3 @@
+loss,best smoothed val Dice,selected epoch,epochs run,Dice std (last 10 epochs)
+dice_bce,0.6279715203513142,6,16,0.033497230213020854
+dice_focal,0.5865799100562318,7,17,0.12198127554540078

@@ -1,0 +1,8 @@
+,Baseline model,Selected model
+good (Dice >= 0.5),138,163
+under-segmented,37,28
+over-segmented,8,4
+missed: empty prediction,58,60
+missed: wrong location,38,24
+false alarm,0,0
+correct empty,0,0

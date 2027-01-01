@@ -1,0 +1,3 @@
+size,images,lesion images,Dice,Dice lesion,IoU lesion,recall,empty predictions,false alarms,median area ratio (pred/mask)
+empty mask,8,0,0.25,,,,,0.75,
+medium (<= 2000 px),64,64,0.6963123126999862,0.6963123126999862,0.5648550357078672,0.7597978219704151,0.03125,,1.0280269058295963

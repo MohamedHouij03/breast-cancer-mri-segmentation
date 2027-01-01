@@ -1,0 +1,47 @@
+{
+ "images": 2041,
+ "v1_images": 2041,
+ "same_image_set": true,
+ "images_exist": true,
+ "mask_files": 2041,
+ "mask_hashes_match": true,
+ "slices_with_phase_differences": 0,
+ "slices_with_status_or_value_errors": 0,
+ "uncertain_empty_without_reason": 0,
+ "v1_masks_unchanged": true,
+ "v1_matches_backup_record": true,
+ "v1_images_unchanged": true,
+ "v1_positive_images": 951,
+ "provisional_positive_images": 991,
+ "v1_positive_slices": 119,
+ "provisional_positive_slices": 124,
+ "changes": {
+  "empty": 112,
+  "kept": 89,
+  "added": 25,
+  "removed": 20,
+  "replaced": 6,
+  "added_region": 4
+ },
+ "review_priority_slices": {
+  "low": 168,
+  "medium": 58,
+  "high": 30
+ },
+ "review_reasons": {
+  "v1_mask_not_on_a_track": 27,
+  "added_by_track": 25,
+  "track_continuation_rejected": 18,
+  "on_track_low_agreement_possible_miss": 8,
+  "replaced_by_track": 6,
+  "second_region_beside_track": 4
+ },
+ "empty_reasons": {
+  "off_track": 67,
+  "removed_unsupported": 20,
+  "no_candidate": 19,
+  "track_inconsistent": 14,
+  "low_agreement": 8,
+  "track_gap": 4
+ }
+}
