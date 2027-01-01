@@ -46,6 +46,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from medsam_annotation.candidates import breast_roi, propose  # noqa: E402
 from medsam_annotation import validation_gate  # noqa: E402
+from medsam_annotation.paths import inside_annotation  # noqa: E402
 from medsam_annotation.consensus import box_from_mask, required_votes  # noqa: E402
 from medsam_annotation.tracking import (add_intensities, chain_gaps, full_mask, node_value,  # noqa: E402
                                         pool_candidates, track_chains)
@@ -97,6 +98,9 @@ def main():
     ap.add_argument("--provisional", action="store_true",
                     help="user-approved provisional run of configs/provisional.json: no validation gate, output marked provisional")
     args = ap.parse_args()
+    args.images = inside_annotation(args.images)
+    args.out = inside_annotation(args.out)
+    args.config = inside_annotation(args.config)
     cfg = json.loads(args.config.read_text())
     if args.provisional:
         if not cfg.get("provisional") or args.out.resolve() == (ROOT / "outputs" / "acr5_run").resolve():

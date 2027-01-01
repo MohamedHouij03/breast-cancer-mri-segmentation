@@ -48,7 +48,7 @@ def paired(cases, a, b, seed=0):
 def role_table(role, keys):
     f = AUDIT / f"medsam_{role}_cases.csv"
     if not f.exists():
-        return None, None
+        return None, None, None
     c = pd.read_csv(f)
     c = c[c.variant.isin(keys)]
     t = c.groupby("variant")[METRICS].mean().reindex(keys)

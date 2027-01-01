@@ -17,11 +17,15 @@ Writes:
 """
 import argparse
 import json
+import sys
 from pathlib import Path
 
 import cv2
 import numpy as np
 import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from medsam_annotation.paths import inside_annotation  # noqa: E402
 
 TILE = 180
 ROWS_PER_PAGE = 10
@@ -82,7 +86,9 @@ def main():
     ap.add_argument("--before", type=Path, help="masks_before.npz of scripts/audit_acr5.py's first run")
     ap.add_argument("--changes", type=Path, help="CSV of the per-slice changes")
     args = ap.parse_args()
-    ds = args.dataset
+    ds = inside_annotation(args.dataset)
+    args.before = inside_annotation(args.before) if args.before else None
+    args.changes = inside_annotation(args.changes) if args.changes else None
     ann = pd.read_csv(ds / "annotations.csv")
     has_flags = "review_priority" in ann and ann.review_priority.notna().any()
     if has_flags:

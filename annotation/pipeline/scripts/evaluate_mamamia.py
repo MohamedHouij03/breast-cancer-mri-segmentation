@@ -44,6 +44,9 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from medsam_annotation.paths import inside_annotation  # noqa: E402
+
 MODES = ("first", "last")
 OUTPUTS = ("medsam_phase", "medsam_consensus", "cv", "hybrid")
 FILTERS = (0.0, 0.3, 0.5, 0.7)
@@ -165,6 +168,8 @@ def main():
     ap.add_argument("--runs", type=Path, default=ROOT / "outputs" / "mamamia_runs")
     ap.add_argument("--out", type=Path, default=ROOT / "results" / "medsam_validation")
     args = ap.parse_args()
+    args.runs = inside_annotation(args.runs)
+    args.out = inside_annotation(args.out)
     args.out.mkdir(parents=True, exist_ok=True)
     variants = None
     if args.role == "test":

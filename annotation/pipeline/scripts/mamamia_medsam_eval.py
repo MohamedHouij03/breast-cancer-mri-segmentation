@@ -207,9 +207,7 @@ def main():
         pd.DataFrame(all_slices).to_csv(out / f"{tag}_slices.csv", index=False)
     df = pd.DataFrame(all_rows)
     g = df.groupby("variant")
-    s = g.mean(numeric_only=True)
-    s["dice_median"] = g.dice.median()
-    s["cases"] = g.size()
+    s = g.mean(numeric_only=True).assign(dice_median=g.dice.median(), cases=g.size())
     s = s.sort_values("dice", ascending=False).round(4)
     s.to_csv(out / f"{tag}_variants.csv")
     if run_rec is not None:

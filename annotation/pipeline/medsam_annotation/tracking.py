@@ -135,7 +135,7 @@ def node_value(c, node="score"):
     if node == "score":
         return c["score"]
     e = c.get("enh", float("nan"))
-    return c["score"] * (1.0 if e != e else min(max(e, 0.5), 3.0))
+    return c["score"] * (1.0 if np.isnan(e) else min(max(e, 0.5), 3.0))
 
 
 def track_chains(cands_per_slice, offset=0.4, link=0.3, max_gap=1, secondary=0.0, min_len=1, node="score"):

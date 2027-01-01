@@ -116,7 +116,7 @@ def plan(masks, images, tracks, records):
     # breast_roi crops the top and side and then excludes a 3 px margin.
     # Repeated contacts by a broad, enhancing track indicate a censored box.
     top = [z for z, m in tracks.items() if box(m)[1] <= round(.34*h)+4
-           and np.ptp(np.where(m)[1]) >= .20*w and candidate(z)["enh"] >= 1.2]
+           and np.ptp(np.nonzero(m)[1]) >= .20*w and candidate(z)["enh"] >= 1.2]
     if len(top) >= 5:
         for z in range(max(min(records), min(top)-2), min(max(records), max(top)+5)+1):
             near = [j for j in top if abs(j-z) <= 4]

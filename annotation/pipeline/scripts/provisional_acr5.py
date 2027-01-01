@@ -62,6 +62,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 from build_dataset import overlay, slice_masks, slice_status  # noqa: E402
 from make_sheets import grid, tile  # noqa: E402
+from medsam_annotation.paths import inside_annotation  # noqa: E402
 
 GREEN, RED = (0, 255, 0), (0, 0, 255)
 SLICE_FLAGS = ["isolated", "jump", "area_jump"]
@@ -324,6 +325,8 @@ def main():
     ap.add_argument("--run", type=Path, default=ROOT / "outputs" / "acr5_provisional")
     ap.add_argument("--out", type=Path, default=ROOT.parent / "annotated_dataset_provisional")
     args = ap.parse_args()
+    args.run = inside_annotation(args.run)
+    args.out = inside_annotation(args.out)
     cfg = json.loads((ROOT / "configs" / "provisional.json").read_text())
     variant = cfg["variant"]
     v1 = pd.read_csv(DS / "annotations.csv")

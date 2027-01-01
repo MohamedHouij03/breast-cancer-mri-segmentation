@@ -69,7 +69,7 @@ def cv_consensus(proposals, ref_index: int = 0, min_overlap: float = 0.3, fracti
 
 def box_from_mask(mask: np.ndarray, padding: int = 5):
     """Bounding box of the mask plus padding, exactly as refine_medsam.py builds the prompt."""
-    ys, xs = np.where(mask > 0)
+    ys, xs = np.nonzero(mask > 0)
     h, w = mask.shape
     return [max(0, int(xs.min()) - padding), max(0, int(ys.min()) - padding),
             min(w, int(xs.max()) + padding + 1), min(h, int(ys.max()) + padding + 1)]

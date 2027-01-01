@@ -1,6 +1,8 @@
 """Verify current masks and build an offline viewer with no legacy dataset dependencies."""
 from collections import Counter, defaultdict
+import base64
 import csv
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -10,6 +12,12 @@ import SimpleITK as sitk
 import review_prompts as rp
 from export_review import png, overlay
 from make_sheets import tile, grid
+
+
+def csp_hash(page, tag):
+    """CSP source of the page's inline <tag> block (its SHA-256), so the page needs no 'unsafe-inline'."""
+    body = page.split(f"<{tag}>", 1)[1].split(f"</{tag}>", 1)[0]
+    return "'sha256-" + base64.b64encode(hashlib.sha256(body.encode("utf-8")).digest()).decode() + "'"
 
 
 def main():
@@ -71,8 +79,9 @@ def main():
                   review_priority=Counter(r["priority"] for r in cards))
     (OUT/"qc/review_checks.json").write_text(json.dumps(report, indent=2))
     page = (rp.ROOT/"scripts/review_template.html").read_text(encoding="utf-8")
-    (OUT/"review.html").write_text(page.replace("/*DATA*/", json.dumps(cards).replace("<",r"\u003c")),
-                                   encoding="utf-8")
+    page = page.replace("/*DATA*/", json.dumps(cards).replace("<",r"\u003c"))
+    page = page.replace("/*STYLE_HASH*/", csp_hash(page, "style")).replace("/*SCRIPT_HASH*/", csp_hash(page, "script"))
+    (OUT/"review.html").write_text(page, encoding="utf-8")
     print(report)
 
 

@@ -38,12 +38,16 @@ With --write-flags, the flags are also written into the dataset's annotations.cs
 """
 import argparse
 import json
+import sys
 from pathlib import Path
 
 import cv2
 import numpy as np
 import pandas as pd
 from scipy import ndimage as ndi
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from medsam_annotation.paths import inside_annotation  # noqa: E402
 
 
 def breast_mask(gray):
@@ -118,7 +122,7 @@ def main():
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--write-flags", action="store_true")
     args = ap.parse_args()
-    ds, out = args.dataset, args.out
+    ds, out = inside_annotation(args.dataset), inside_annotation(args.out)
     out.mkdir(parents=True, exist_ok=True)
     ann = pd.read_csv(ds / "annotations.csv")
     img_rows, slice_rows = [], []

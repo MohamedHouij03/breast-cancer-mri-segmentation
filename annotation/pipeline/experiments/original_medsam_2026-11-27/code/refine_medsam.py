@@ -32,7 +32,7 @@ if image.shape[:2] != mask.shape:
     raise ValueError("Image and mask dimensions differ")
 
 # Automatically generate bounding box
-ys, xs = np.where(mask > 0)
+ys, xs = np.nonzero(mask > 0)
 
 if len(xs) == 0:
     raise ValueError("Consensus mask is empty")

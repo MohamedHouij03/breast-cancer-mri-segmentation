@@ -356,8 +356,8 @@ def main():
             collect(p, n)
     df = pd.DataFrame(all_rows)
     g = df.groupby("variant")
-    s = g.mean(numeric_only=True)
-    s["dice_median"], s["vol_dice_median"], s["cases"] = g.dice.median(), g.vol_dice.median(), g.size()
+    s = g.mean(numeric_only=True).assign(dice_median=g.dice.median(), vol_dice_median=g.vol_dice.median(),
+                                         cases=g.size())
     s = s.sort_values("vol_dice", ascending=False).round(4)
     s.to_csv(out / f"{tag}_variants.csv")
     if run_rec is not None:

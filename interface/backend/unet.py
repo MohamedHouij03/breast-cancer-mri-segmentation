@@ -62,10 +62,13 @@ class UNet(nn.Module):
             skips.append(x)
             x = self.pool(x)
         x = self.bottleneck(x)
-        for level, (up, block) in enumerate(zip(self.up, self.decoder)):
-            x = up(x)
-            skip = skips[-(level + 1)]
-            if self.gates is not None:
-                skip = self.gates[level](x, skip)
-            x = block(torch.cat([skip, x], dim=1))
+        for level, skip in enumerate(reversed(skips)):
+            x = self.decode(level, x, skip)
         return self.head(x)[..., :h, :w]
+
+    def decode(self, level, x, skip):
+        """One decoder step: upsample, gate the skip connection (Attention U-Net), concatenate, two convolutions."""
+        x = self.up[level](x)
+        if self.gates is not None:
+            skip = self.gates[level](x, skip)
+        return self.decoder[level](torch.cat([skip, x], dim=1))
