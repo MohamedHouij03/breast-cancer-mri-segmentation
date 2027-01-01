@@ -7,6 +7,7 @@ No manual ROI selection. No network access or pretrained model required.
 """
 import argparse
 import json
+import sys
 from pathlib import Path
 
 import cv2
@@ -14,6 +15,9 @@ import numpy as np
 from scipy import ndimage as ndi
 from skimage.measure import regionprops
 from skimage.morphology import disk, opening, closing
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))   # annotation/pipeline
+from medsam_annotation.paths import inside_annotation  # noqa: E402
 
 
 def largest_component(mask):
@@ -169,7 +173,8 @@ def main():
     args = parser.parse_args()
     if args.top_k < 1:
         parser.error('--top-k must be positive')
-    src = args.input
+    src = inside_annotation(args.input)
+    args.output = inside_annotation(args.output)
     if not src.exists():
         parser.error('Input does not exist')
     paths = [src] if src.is_file() else sorted(p for p in src.rglob('*') if p.is_file() and p.suffix.lower() in {'.jpg','.jpeg','.png'})

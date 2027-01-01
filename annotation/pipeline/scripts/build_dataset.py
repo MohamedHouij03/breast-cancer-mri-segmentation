@@ -42,6 +42,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from medsam_annotation import validation_gate  # noqa: E402
 from medsam_annotation.consensus import required_votes  # noqa: E402
+from medsam_annotation.paths import inside_annotation  # noqa: E402
 
 SPLITS = {
     "default": {"train": ["ACR5_19", "ACR5_23", "ACR5_24", "ACR5_25", "ACR5_4", "ACR5_9"], "val": ["ACR5_1"],
@@ -250,6 +251,10 @@ def main():
     ap.add_argument("--config", type=Path, default=ROOT / "configs" / "pipeline.json")
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args()
+    args.run = inside_annotation(args.run)
+    args.images = inside_annotation(args.images)
+    args.config = inside_annotation(args.config)
+    args.out = inside_annotation(args.out)
     if args.out.exists():
         sys.exit(f"{args.out} exists: choose a new folder")
     cfg = json.loads(args.config.read_text())

@@ -27,6 +27,8 @@ import numpy as np
 
 from .consensus import box_iou, required_votes
 
+MAX_GAP = 5   # largest number of slices a chain may skip (the configs use 1)
+
 
 def slice_candidates(proposals, ref_index, min_overlap=0.3, fraction=0.75, top_k=3):
     """proposals: one list per phase of (data, mask) pairs (rank order, as from candidates.propose).
@@ -142,8 +144,10 @@ def track_chains(cands_per_slice, offset=0.4, link=0.3, max_gap=1, secondary=0.0
     """Lesion tracks through the volume.
 
     Returns a list of chains, best first. Each chain is {"nodes": [(slice, candidate index), ...] in slice
-    order, "weight": total weight}.
+    order, "weight": total weight}. max_gap comes from the config: a whole number from 0 to MAX_GAP.
     """
+    if not 0 <= max_gap <= MAX_GAP or max_gap != int(max_gap):
+        raise ValueError(f"max_gap must be a whole number of slices from 0 to {MAX_GAP}, got {max_gap!r}")
     Z = len(cands_per_slice)
     used = set()
     chains = []
@@ -156,7 +160,7 @@ def track_chains(cands_per_slice, offset=0.4, link=0.3, max_gap=1, secondary=0.0
                     continue
                 w = node_value(c, node) - offset
                 s, b = w, None
-                for dz in range(1, max_gap + 2):
+                for dz in range(1, int(max_gap) + 2):
                     zp = z - dz
                     if zp < 0:
                         break

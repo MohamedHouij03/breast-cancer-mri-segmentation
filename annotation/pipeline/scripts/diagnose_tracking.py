@@ -226,7 +226,7 @@ def main_pool(role, files, out, workers):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--role", required=True)
+    ap.add_argument("--role", required=True, choices=("dev", "test", "test_untouched"))
     ap.add_argument("--workers", type=int, default=12)
     ap.add_argument("--pool", action="store_true")
     args = ap.parse_args()

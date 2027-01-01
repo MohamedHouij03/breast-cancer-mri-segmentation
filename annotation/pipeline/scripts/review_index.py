@@ -12,6 +12,8 @@ import SimpleITK as sitk
 import review_prompts as rp
 from export_review import png, overlay
 from make_sheets import tile, grid
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from medsam_annotation.paths import inside_annotation  # noqa: E402
 
 
 def csp_hash(page, tag):
@@ -21,7 +23,7 @@ def csp_hash(page, tag):
 
 
 def main():
-    OUT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else rp.ROOT.parent / "annotated_dataset"
+    OUT = inside_annotation(sys.argv[1]) if len(sys.argv) > 1 else rp.ROOT.parent / "annotated_dataset"
     if not json.loads((OUT/"validation_report.json").read_text())["passed"] or (OUT/"INCOMPLETE.txt").exists():
         raise ValueError("Finish the export first")
     data = defaultdict(lambda: defaultdict(list))
@@ -80,7 +82,8 @@ def main():
     (OUT/"qc/review_checks.json").write_text(json.dumps(report, indent=2))
     page = (rp.ROOT/"scripts/review_template.html").read_text(encoding="utf-8")
     page = page.replace("/*DATA*/", json.dumps(cards).replace("<",r"\u003c"))
-    page = page.replace("/*STYLE_HASH*/", csp_hash(page, "style")).replace("/*SCRIPT_HASH*/", csp_hash(page, "script"))
+    page = page.replace("'sha256-STYLE_HASH'", csp_hash(page, "style"))
+    page = page.replace("'sha256-SCRIPT_HASH'", csp_hash(page, "script"))
     (OUT/"review.html").write_text(page, encoding="utf-8")
     print(report)
 

@@ -47,7 +47,7 @@ def touches(c, g):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--role", required=True)
+    ap.add_argument("--role", required=True, choices=("dev", "test", "test_untouched"))
     ap.add_argument("--variants", nargs="+", required=True)
     args = ap.parse_args()
     res = ROOT / "results" / "audit"

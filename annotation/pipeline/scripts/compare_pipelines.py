@@ -190,7 +190,7 @@ def rank(df, ref, margin=0.05):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--role", required=True)
+    ap.add_argument("--role", required=True, choices=("dev", "test", "test_untouched"))
     ap.add_argument("--rank", action="store_true")
     ap.add_argument("--a", default=V1)
     ap.add_argument("--b")

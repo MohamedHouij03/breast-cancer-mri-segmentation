@@ -25,6 +25,8 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from medsam_annotation.paths import inside_annotation  # noqa: E402
+
 NAME = re.compile(r"^(?P<patient>ACR5_\d+)_W(?P<phase>\d)_(?P<slice>\d+)\.jpg$")
 
 
@@ -77,8 +79,9 @@ def mamamia(role: str):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--images", type=Path, default=ROOT.parent / "annotated_dataset" / "images")
-    ap.add_argument("--mamamia-role")
+    ap.add_argument("--mamamia-role", choices=("dev", "test", "test_untouched"))
     args = ap.parse_args()
+    args.images = inside_annotation(args.images)
     out = ROOT / "results" / "audit"
     a = acr5(args.images)
     a.to_csv(out / "phase_motion_acr5.csv", index=False)

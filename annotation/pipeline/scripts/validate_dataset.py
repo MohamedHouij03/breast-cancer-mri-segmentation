@@ -29,6 +29,8 @@ import pandas as pd
 import SimpleITK as sitk
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from medsam_annotation.paths import inside_annotation  # noqa: E402
 
 
 def sha256(path: Path) -> str:
@@ -41,7 +43,7 @@ def main():
     parser.add_argument("--check-only", action="store_true", help="Print the outcome without writing a report.")
     parser.add_argument("--partial", action="store_true", help="Skip the previous export inventory check.")
     args = parser.parse_args()
-    ds = args.dataset
+    ds = inside_annotation(args.dataset)
     if not (ds / "annotations.csv").is_file():
         parser.error(f"Missing {ds / 'annotations.csv'}. Provide the path to the separate ACR5 dataset.")
     raw = ROOT / "data" / "raw"

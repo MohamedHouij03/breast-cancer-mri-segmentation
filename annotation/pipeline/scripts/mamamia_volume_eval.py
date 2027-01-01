@@ -63,6 +63,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from diagnose_tracking import load  # noqa: E402
 from mamamia_medsam_eval import FILTERS, choices, parse, sample_slices, to_native  # noqa: E402
 from medsam_annotation import validation_gate as gate  # noqa: E402
+from medsam_annotation.paths import name_part  # noqa: E402
 from medsam_annotation.consensus import box_from_mask, required_votes  # noqa: E402
 from medsam_annotation.mamamia import MamaMiaCase  # noqa: E402
 from medsam_annotation.medsam import preprocess  # noqa: E402
@@ -298,9 +299,9 @@ def score_case(pl):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--role", required=True)
+    ap.add_argument("--role", required=True, choices=("dev", "test", "test_untouched"))
     ap.add_argument("--variants", nargs="+", required=True)
-    ap.add_argument("--tag", default="")
+    ap.add_argument("--tag", default="", type=name_part)
     ap.add_argument("--resume", action="store_true", help="keep the cases already in the cases CSV")
     ap.add_argument("--prep-workers", type=int, default=6)
     ap.add_argument("--score-workers", type=int, default=3)

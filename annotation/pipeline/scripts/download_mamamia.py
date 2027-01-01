@@ -18,12 +18,16 @@ import json
 import random
 import re
 import shutil
+import sys
 import time
 from pathlib import Path
 
 import synapseclient
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from medsam_annotation.paths import inside_annotation  # noqa: E402
+
 IMAGE_FOLDER_OF_A_KNOWN_CASE = "syn64881010"   # one MAMA-MIA case folder; its parent is the images root
 COLLECTIONS = ("DUKE", "ISPY1", "ISPY2", "NACT")
 
@@ -41,6 +45,8 @@ def main():
     ap.add_argument("--shard", type=int, default=0, help="download only every --shards-th case, from this offset")
     ap.add_argument("--shards", type=int, default=1)
     args = ap.parse_args()
+    args.config = inside_annotation(args.config)
+    args.out = inside_annotation(args.out)
     cfg = json.loads(args.config.read_text())
 
     syn = synapseclient.Synapse(skip_checks=True)

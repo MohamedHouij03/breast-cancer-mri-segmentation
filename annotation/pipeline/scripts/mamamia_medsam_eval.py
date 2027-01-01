@@ -39,6 +39,7 @@ from medsam_annotation.mamamia import MamaMiaCase  # noqa: E402
 from medsam_annotation.medsam import preprocess  # noqa: E402
 from medsam_annotation.tracking import best_chains, full_mask, node_value, pool_candidates  # noqa: E402
 from medsam_annotation import validation_gate as gate  # noqa: E402
+from medsam_annotation.paths import name_part  # noqa: E402
 
 N_LESION, N_EMPTY = 10, 10
 OUTPUTS = ("cv", "medsam_consensus", "hybrid", "medsam_phase")
@@ -182,9 +183,9 @@ def run_case(case_id, role_dir, variants, medsam):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--role", required=True)
+    ap.add_argument("--role", required=True, choices=("dev", "test", "test_untouched"))
     ap.add_argument("--variants", nargs="+", required=True)
-    ap.add_argument("--tag", default="")
+    ap.add_argument("--tag", default="", type=name_part)
     args = ap.parse_args()
     role_dir = ROOT / "outputs" / "mamamia_bank" / args.role
     variants = {v: parse(v) for v in args.variants}

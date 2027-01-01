@@ -11,6 +11,7 @@ Sources (all produced by the audit scripts; nothing is re-computed here except p
 """
 import argparse
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -18,6 +19,9 @@ import pandas as pd
 from scipy.stats import wilcoxon
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from medsam_annotation.paths import inside_annotation  # noqa: E402
+
 AUDIT = ROOT / "results" / "audit"
 METRICS = ["dice", "iou", "precision", "recall", "detected", "lesion_slices_wrong_place", "fp_slice_rate"]
 NAMES = {"dice": "Dice", "iou": "IoU", "precision": "precision", "recall": "recall", "detected": "lesion detected",
@@ -64,6 +68,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dataset", type=Path, default=ROOT.parent / "annotated_dataset")
     args = ap.parse_args()
+    args.dataset = inside_annotation(args.dataset)
     cfg = json.loads((ROOT / "configs" / "pipeline.json").read_text())
     val = cfg["validation"]
     frozen, prev = val["frozen_key"], val["previous_key"]

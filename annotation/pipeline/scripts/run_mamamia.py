@@ -34,6 +34,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from medsam_annotation.mamamia import MamaMiaCase  # noqa: E402
 from medsam_annotation.pipeline import REF_MODES, finish_slice, prepare_slice  # noqa: E402
+from medsam_annotation.paths import inside_annotation  # noqa: E402
 
 N_LESION, N_EMPTY = 10, 10
 
@@ -116,6 +117,7 @@ def main():
     ap.add_argument("--out", type=Path, default=ROOT / "outputs" / "mamamia_runs")
     ap.add_argument("--workers", type=int, default=6)
     args = ap.parse_args()
+    args.out = inside_annotation(args.out)
     roles = json.loads((ROOT / "configs" / "mamamia_cases.json").read_text())
     if args.role == "test":
         frozen = json.loads((ROOT / "configs" / "pipeline.json").read_text())

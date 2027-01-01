@@ -188,7 +188,7 @@ def render(case, why, role, a, b, A, B, slices_df, medsam, out_dir):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--role", required=True)
+    ap.add_argument("--role", required=True, choices=("dev", "test", "test_untouched"))
     ap.add_argument("--a", required=True)
     ap.add_argument("--b", required=True)
     ap.add_argument("--cases", nargs="*")

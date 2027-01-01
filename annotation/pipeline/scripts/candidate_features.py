@@ -60,7 +60,7 @@ def auc(x, y):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--role", default="dev")
+    ap.add_argument("--role", default="dev", choices=("dev", "test", "test_untouched"))
     args = ap.parse_args()
     files = sorted((ROOT / "outputs" / "mamamia_bank" / args.role).glob("*.npz"))
     with Pool(12) as pool:

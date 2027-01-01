@@ -42,7 +42,7 @@ SHOW = ["vol_dice", "vol_dice_median", "vol_iou", "vol_precision", "vol_recall",
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--key", required=True)
-    ap.add_argument("--role", default="dev")
+    ap.add_argument("--role", default="dev", choices=("dev", "test", "test_untouched"))
     args = ap.parse_args()
     path = ROOT / "configs" / "pipeline.json"
     old = json.loads(path.read_text())
