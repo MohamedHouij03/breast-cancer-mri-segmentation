@@ -91,8 +91,7 @@ The scores depend strongly on the patient, and the single validation patient giv
 - Errors: 163 good (Dice ≥ 0.5), 28 under-segmented, 4 over-segmented, 60 missed with no prediction, 24 missed
   at the wrong location.
 
-The `Baseline model` rows in the result files come from an earlier configuration (learning rate 1e-3, Dice per image)
-evaluated on the same test patients. All scores measure agreement with automatic pseudo-labels, not clinical accuracy.
+All scores measure agreement with automatic pseudo-labels, not clinical accuracy.
 
 ## Final model
 
@@ -111,7 +110,7 @@ weights together with the architecture, input size, normalisation and threshold.
 
 | Path | Content |
 |---|---|
-| `comparison.csv`, `comparison_curves.png` | validation comparison of all runs |
+| `comparison.csv`, `comparison_curves.png` | validation comparison of the three models and of the two losses, validation Dice per epoch |
 | `experiment_*/` | configuration, per-epoch history and learning curves of each model; `best.pt` weights for experiments 2 and 3 |
 | `experiment_1_unet/loss_*` | Dice + BCE and Dice + focal runs, and the loss choice |
 | `evaluation/` | dataset statistics, threshold check, validation and test results per slice, size, patient and error type, cross-validation |

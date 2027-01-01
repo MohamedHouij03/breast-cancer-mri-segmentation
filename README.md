@@ -71,6 +71,8 @@ A 3-fold patient cross-validation checks the selected configuration. Details: [t
   single validation patient.
 - The plain U-Net did better than the attention gates and the pretrained ResNet34 encoder on this small dataset.
 
+![Validation Dice of the three models during training](training/results/comparison_curves.png)
+
 ## Web interface
 
 The interface runs locally. It accepts one or several PNG or JPEG slices (button or drag and drop), segments them with
